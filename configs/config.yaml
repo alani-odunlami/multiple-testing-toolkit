@@ -2,3 +2,46 @@
 
 # Check other details to figure this out properly
 
+# config.yaml
+
+models:
+  model_1:
+    enabled: true
+    name: "model_1"
+
+  model_2:
+    enabled: false
+    name: "model_2"
+
+  model_3:
+    enabled: false
+    name: "model_3"
+
+  model_4:
+    enabled: false
+    name: "model_4"
+
+
+sampling:
+  random:
+    enabled: true
+    sample_size: 1000
+    random_seed: 42
+
+  stratified:
+    enabled: false
+    sample_size: 1000
+    stratify_by: "category"
+    random_seed: 42
+
+  systematic:
+    enabled: false
+    sample_size: 1000
+
+  full_dataset:
+    enabled: false
+
+
+
+
+    
