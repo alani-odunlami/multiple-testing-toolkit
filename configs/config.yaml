@@ -44,4 +44,73 @@ sampling:
 
 
 
+# ==========================================
+# MODELS CONFIGURATION
+# Set 'enabled: true' on the model(s) you want to run
+# ==========================================
+models:
+  gpt-4o:
+    enabled: false
+    provider: "openai"
+    model_name: "gpt-4o"
+    api_key_env: "OPENAI_API_KEY"
+    max_tokens: 4096
+
+  claude-sonnet:
+    enabled: true
+    provider: "anthropic"
+    model_name: "claude-3-5-sonnet-20241022"
+    api_key_env: "ANTHROPIC_API_KEY"
+    max_tokens: 8192
+
+  gemini-pro:
+    enabled: false
+    provider: "google"
+    model_name: "gemini-2.5-pro"
+    api_key_env: "GEMINI_API_KEY"
+    max_tokens: 8192
+
+  local-llama:
+    enabled: false
+    provider: "ollama"
+    model_name: "llama3.1:8b"
+    base_url: "http://localhost:11434"
+    max_tokens: 2048
+
+# ==========================================
+# SAMPLING STRATEGIES
+# Set 'enabled: true' on the strategy you want to apply
+# ==========================================
+sampling_strategies:
+  deterministic:
+    enabled: false
+    description: "Best for code, math, and strict factual extraction"
+    temperature: 0.0
+    top_p: 1.0
+    frequency_penalty: 0.0
+    presence_penalty: 0.0
+
+  balanced:
+    enabled: true
+    description: "General-purpose chat and everyday reasoning"
+    temperature: 0.7
+    top_p: 0.9
+    frequency_penalty: 0.1
+    presence_penalty: 0.1
+
+  creative:
+    enabled: false
+    description: "Brainstorming, storytelling, and varied phrasing"
+    temperature: 1.1
+    top_p: 0.95
+    frequency_penalty: 0.5
+    presence_penalty: 0.5
+
+  strict_top_k:
+    enabled: false
+    description: "Caps token pool strictly (ideal for local models/Ollama)"
+    temperature: 0.4
+    top_k: 20
+    top_p: 0.85
+
     
